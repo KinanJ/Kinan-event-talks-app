@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Talks 2026</title>
+  <style>body {
+  font-family: sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background: #333;
+  color: #fff;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+main {
+  padding: 1rem;
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+.search-container {
+  margin-bottom: 1rem;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.schedule-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.talk {
+  background: #fff;
+  padding: 1rem;
+  border-left: 5px solid #333;
+  display: flex;
+}
+
+.talk-time {
+  width: 120px;
+  font-weight: bold;
+}
+
+.talk-details {
+  flex: 1;
+}
+
+.talk-title {
+  margin-top: 0;
+}
+
+.talk-speakers {
+  font-style: italic;
+}
+
+.talk-categories {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.talk-categories span {
+  background: #eee;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  margin-right: 0.5rem;
+}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Tech Talks 2026</h1>
+    <p>A one-day event filled with technical talks.</p>
+  </header>
+
+  <main>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search by category...">
+    </div>
+    <div id="schedule" class="schedule-container"></div>
+  </main>
+
+  <template id="talk-template">
+    <div class="talk">
+      <div class="talk-time">
+        <span class="start-time"></span> - <span class="end-time"></span>
+      </div>
+      <div class="talk-details">
+        <h2 class="talk-title"></h2>
+        <p class="talk-speakers"></p>
+        <p class="talk-categories"></p>
+        <p class="talk-description"></p>
+      </div>
+    </div>
+  </template>
+
+  
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const talks = [
+  {
+    "title": "The Future of JavaScript",
+    "speakers": ["Jane Doe"],
+    "categories": ["JavaScript", "Web Development", "Future"],
+    "duration": 60,
+    "description": "A deep dive into the upcoming features of ECMAScript and how they will shape the future of web development."
+  },
+  {
+    "title": "Advanced CSS Techniques",
+    "speakers": ["John Smith"],
+    "categories": ["CSS", "Frontend"],
+    "duration": 60,
+    "description": "Learn about modern CSS features like Grid, Flexbox, and Custom Properties to create complex and responsive layouts."
+  },
+  {
+    "title": "Building Scalable APIs with Node.js",
+    "speakers": ["Peter Jones", "Mary Johnson"],
+    "categories": ["Node.js", "Backend", "API"],
+    "duration": 60,
+    "description": "An in-depth look at building scalable and maintainable APIs using Node.js, Express, and best practices."
+  },
+  {
+    "title": "State Management in React",
+    "speakers": ["Susan Williams"],
+    "categories": ["React", "JavaScript", "Frontend"],
+    "duration": 60,
+    "description": "A comparative analysis of different state management libraries for React, including Redux, MobX, and Zustand."
+  },
+  {
+    "title": "Introduction to WebAssembly",
+    "speakers": ["David Brown"],
+    "categories": ["WebAssembly", "Performance"],
+    "duration": 60,
+    "description": "Discover how WebAssembly is changing the web by enabling near-native performance for web applications."
+  },
+  {
+    "title": "The Importance of Web Accessibility",
+    "speakers": ["Linda Davis", "George Miller"],
+    "categories": ["Accessibility", "UX"],
+    "duration": 60,
+    "description": "Learn why web accessibility is crucial and how to build inclusive websites that can be used by everyone."
+  }
+]
+; 
+
+    const scheduleContainer = document.getElementById('schedule');
+    const talkTemplate = document.getElementById('talk-template');
+    const searchInput = document.getElementById('searchInput');
+
+    const generateSchedule = (talksData) => {
+        scheduleContainer.innerHTML = '';
+        let currentTime = new Date('2026-01-21T10:00:00');
+
+        talksData.forEach((talk, index) => {
+            const talkElement = talkTemplate.content.cloneNode(true);
+
+            const startTime = new Date(currentTime);
+            const endTime = new Date(currentTime.getTime() + talk.duration * 60000);
+
+            talkElement.querySelector('.start-time').textContent = startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            talkElement.querySelector('.end-time').textContent = endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            talkElement.querySelector('.talk-title').textContent = talk.title;
+            talkElement.querySelector('.talk-speakers').textContent = 'By: ' + talk.speakers.join(', ');
+            talkElement.querySelector('.talk-categories').innerHTML = talk.categories.map(cat => '<span>' + cat + '</span>').join('');
+            talkElement.querySelector('.talk-description').textContent = talk.description;
+
+            scheduleContainer.appendChild(.talkElement);
+
+            currentTime = new Date(endTime.getTime() + 10 * 60000); // 10 minute break
+
+            if (index === 2) { // Lunch break after the 3rd talk
+                const lunchBreakElement = document.createElement('div');
+                lunchBreakElement.className = 'talk';
+                const lunchStartTime = new Date(currentTime);
+                const lunchEndTime = new Date(currentTime.getTime() + 60 * 60000);
+                lunchBreakElement.innerHTML =
+                    '<div class="talk-time">' +
+                        '<span class="start-time">' + lunchStartTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</span> - ' +
+                        '<span class="end-time">' + lunchEndTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</span>' +
+                    '</div>' +
+                    '<div class="talk-details">' +
+                        '<h2 class="talk-title">Lunch Break</h2>' +
+                    '</div>';
+                scheduleContainer.appendChild(lunchBreakElement);
+                currentTime = new Date(lunchEndTime.getTime() + 10 * 60000);
+            }
+        });
+    }
+
+    const filterTalks = () => {
+        const searchTerm = searchInput.value.toLowerCase();
+        const filteredTalks = talks.filter(talk => 
+            talk.categories.some(cat => cat.toLowerCase().includes(searchTerm))
+        );
+        generateSchedule(filteredTalks);
+    }
+
+    searchInput.addEventListener('input', filterTalks);
+    generateSchedule(talks);
+});
+</script>
+
+</body>
+</html>

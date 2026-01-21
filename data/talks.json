@@ -1,0 +1,44 @@
+[
+  {
+    "title": "The Future of JavaScript",
+    "speakers": ["Jane Doe"],
+    "categories": ["JavaScript", "Web Development", "Future"],
+    "duration": 60,
+    "description": "A deep dive into the upcoming features of ECMAScript and how they will shape the future of web development."
+  },
+  {
+    "title": "Advanced CSS Techniques",
+    "speakers": ["John Smith"],
+    "categories": ["CSS", "Frontend"],
+    "duration": 60,
+    "description": "Learn about modern CSS features like Grid, Flexbox, and Custom Properties to create complex and responsive layouts."
+  },
+  {
+    "title": "Building Scalable APIs with Node.js",
+    "speakers": ["Peter Jones", "Mary Johnson"],
+    "categories": ["Node.js", "Backend", "API"],
+    "duration": 60,
+    "description": "An in-depth look at building scalable and maintainable APIs using Node.js, Express, and best practices."
+  },
+  {
+    "title": "State Management in React",
+    "speakers": ["Susan Williams"],
+    "categories": ["React", "JavaScript", "Frontend"],
+    "duration": 60,
+    "description": "A comparative analysis of different state management libraries for React, including Redux, MobX, and Zustand."
+  },
+  {
+    "title": "Introduction to WebAssembly",
+    "speakers": ["David Brown"],
+    "categories": ["WebAssembly", "Performance"],
+    "duration": 60,
+    "description": "Discover how WebAssembly is changing the web by enabling near-native performance for web applications."
+  },
+  {
+    "title": "The Importance of Web Accessibility",
+    "speakers": ["Linda Davis", "George Miller"],
+    "categories": ["Accessibility", "UX"],
+    "duration": 60,
+    "description": "Learn why web accessibility is crucial and how to build inclusive websites that can be used by everyone."
+  }
+]
